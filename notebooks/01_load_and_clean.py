@@ -1,15 +1,19 @@
-"""Day 1-2 starter: load and inspect the Superstore sales dataset.
-Run step by step and fill in each TODO yourself.
+"""Learning step 1: load the cleaned sample data and inspect it.
+
+Run from the project root:  python notebooks/01_load_and_clean.py
+First run src/analysis.py once so data/sample_sales_clean.csv exists.
+Then try the TODOs yourself — answers are in LEARNING.md.
 """
 import pandas as pd
 
-# TODO 1: download the Superstore dataset and set the path
-DATA_PATH = "data/superstore.csv"
+df = pd.read_csv("data/sample_sales_clean.csv", parse_dates=["order_date"])
 
-# TODO 2: load the CSV into a DataFrame
-# df = pd.read_csv(DATA_PATH)
+print("Shape (rows, columns):", df.shape)
+print("\nColumns and types:\n", df.dtypes)
+print("\nFirst 5 rows:\n", df.head())
+print("\nMissing values per column:\n", df.isna().sum())
+print("\nDuplicate rows:", df.duplicated().sum())
 
-# TODO 3: inspect — print shape, columns, dtypes, head()
-# TODO 4: check missing values and duplicates
-# TODO 5: parse Order Date / Ship Date to datetime
-# TODO 6: save cleaned data to data/superstore_clean.csv
+# TODO 1: print total revenue using df["sales"].sum()
+# TODO 2: print revenue by region using groupby
+# TODO 3: print the product with highest total profit
